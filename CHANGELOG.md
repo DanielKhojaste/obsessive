@@ -21,3 +21,4 @@ This project adheres to semantic versioning.
 - Every control has a small reset when it was changed.
 - `obsessive/vite`: saves the styles in `saved-styles/` of the project, puts them in a build, and keeps a changed page from jumping when it loads.
 - `obsessive/astro`: the same for Astro.
+- A demo page: `npm run dev`.
