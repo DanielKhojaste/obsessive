@@ -16,3 +16,6 @@ This project adheres to semantic versioning.
 - Changes can be copied as CSS, as JSON or in the format of the config.
 - Styles: everything that was changed, saved under a name. What was not saved is kept when another style is picked, the last five of them.
 - Locks: a locked choice stays as it is in every style.
+- The panels Styles, Tweaks, Design, Content, Images and Colors, on and off with Shift + D or `?devtools`. They are in a shadow root and are only loaded when they are turned on.
+- Panels can be dragged and stay where they were put.
+- Every control has a small reset when it was changed.
