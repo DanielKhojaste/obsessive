@@ -1,0 +1,170 @@
+/* The page as it is designed. Every other version of a part of it starts with :root[data-...] */
+:root {
+  --page: #f3f5f4;
+  --text: #1f2a30;
+  --band: #c9d6d3;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+  font: 400 1.125rem/1.55 "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.hero {
+  --name: 1;
+  --photo: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  min-height: 100svh;
+  padding: 4vw;
+  overflow: hidden;
+  background: var(--band);
+}
+h1 {
+  align-self: start;
+  font-size: calc(min(24vw, 44svh) * var(--name));
+  font-weight: 600;
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+}
+.hero img {
+  grid-area: 1 / 2 / 3;
+  justify-self: center;
+  height: calc(78svh * var(--photo));
+  max-width: 100%;
+}
+.hero p {
+  grid-row: 2;
+  max-width: 24ch;
+  font-size: 1.375rem;
+  line-height: 1.35;
+}
+.hero button {
+  position: absolute;
+  top: 4vw;
+  right: 4vw;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+.hero.no-text p {
+  visibility: hidden;
+}
+:root[data-hero="left"] .hero h1 {
+  grid-column: 2;
+}
+:root[data-hero="left"] .hero img {
+  grid-area: 1 / 1 / 3;
+}
+:root[data-hero="left"] .hero p {
+  grid-column: 2;
+}
+:root[data-hero="center"] .hero {
+  grid-template-columns: 1fr;
+  justify-items: center;
+  text-align: center;
+}
+:root[data-hero="center"] .hero h1 {
+  grid-row: 1;
+}
+:root[data-hero="center"] .hero img {
+  grid-area: 2 / 1;
+  height: calc(40svh * var(--photo));
+}
+:root[data-hero="center"] .hero p {
+  grid-row: 3;
+  margin-top: 1rem;
+}
+[data-say="proud"],
+:root[data-words="proud"] [data-say="plain"] {
+  display: none;
+}
+:root[data-words="proud"] [data-say="proud"] {
+  display: inline;
+}
+
+main {
+  --space: 14;
+}
+section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 4vw;
+  align-items: start;
+  padding: calc(var(--space) * 1svh) 4vw;
+}
+section p {
+  max-width: 38ch;
+}
+#family img {
+  height: 46svh;
+}
+dl {
+  display: grid;
+  gap: 1rem;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  max-width: 24rem;
+}
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+:root[data-sizes="large"] #sizes {
+  grid-template-columns: 1fr;
+}
+:root[data-sizes="large"] dl {
+  grid-template-columns: repeat(3, 1fr);
+}
+:root[data-sizes="large"] dl div {
+  flex-direction: column-reverse;
+  justify-content: start;
+}
+:root[data-sizes="large"] dd {
+  font-size: calc(5.5vw * var(--numbers, 1));
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+:root[data-tone-story="dark"] #story,
+:root[data-tone-sizes="dark"] #sizes,
+:root[data-tone-family="dark"] #family {
+  background: var(--text);
+  color: var(--on-text, #fff);
+}
+:root[data-tone-family="dark"] #family img {
+  filter: brightness(0) invert(1);
+}
+footer {
+  padding: 4vw;
+  padding-bottom: 6rem;
+  font-size: 1rem;
+}
+@media (max-width: 760px) {
+  section {
+    grid-template-columns: 1fr;
+  }
+  .hero img {
+    height: calc(52svh * var(--photo));
+  }
+}
