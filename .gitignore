@@ -5,6 +5,9 @@ node_modules/
 dist/
 *.tgz
 
+# what is saved on the demo page
+demo/saved-styles/
+
 # logs
 *.log
 
