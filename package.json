@@ -1,0 +1,53 @@
+{
+  "name": "obsessive",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Live design tools for websites. For people who move things by 2px.",
+  "keywords": [
+    "design",
+    "tweaks",
+    "controls",
+    "devtools",
+    "css",
+    "vite-plugin",
+    "astro-integration"
+  ],
+  "author": "Daniel Khojaste",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielKhojaste/obsessive.git"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./vite": "./dist/vite.js",
+    "./astro": "./dist/astro.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "vite demo",
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "vite": ">=6"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
