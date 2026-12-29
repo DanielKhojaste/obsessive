@@ -11,3 +11,4 @@ This project adheres to semantic versioning.
 ### Added
 
 - The README, with what Obsessive is going to be.
+- One config for a page: `options`, `content`, `images`, `colors`, `colorSets` and `tweaks`, with an error in plain words for every mistake in it.
